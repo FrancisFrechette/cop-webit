@@ -1,0 +1,47 @@
+﻿# COP WEBIT — Cursor Rules v1.0
+# Stack: Next.js 15, TypeScript strict, Firebase, Tailwind CSS 4, Zustand, Anthropic SDK, Resend, dnd-kit
+
+## REGLES ABSOLUES
+- TypeScript strict : jamais de 'any', types explicites partout
+- 'use client' seulement si hooks/events/state, Server Components par defaut
+- Imports internes toujours avec @/
+- API Routes : toujours authenticate() + successResponse() / errorResponse()
+- Erreurs : toujours throw Errors.XXX() depuis errors.ts
+- Fichiers toujours COMPLETS, jamais de '// reste du code ici'
+- Nommage : PascalCase composants, camelCase variables, kebab-case fichiers
+
+## STACK
+- Framework : Next.js 15.2 App Router
+- Language : TypeScript strict
+- Styling : Tailwind CSS 4 utilitaires uniquement
+- Auth : Firebase Auth + Custom Claims JWT
+- Database : Firebase Firestore
+- AI : @anthropic-ai/sdk claude-3-5-haiku-20241022
+- State : Zustand + Immer
+- DnD : @dnd-kit/core + @dnd-kit/sortable
+- Email : Resend avec templates React
+- Tests : Vitest + Testing Library
+
+## ROLES
+- admin_webit : acces total
+- chef_projet : orgs assignees, gestion membres
+- responsable : admin client, approuve contenu
+- approbateur : revise et approuve
+- redacteur : cree et edite brouillons
+
+## STATUTS CONTENU
+brouillon -> en_revision -> modifications_demandees -> approuve -> publie -> archive
+
+## PATTERNS API
+Toujours utiliser :
+- authenticate(req) pour verifier le token Firebase
+- assertOrgAccess(user, orgId) pour verifier les permissions
+- successResponse(data) pour les reponses 200
+- errorResponse(err) pour toutes les erreurs
+- Errors.UNAUTHORIZED() / Errors.FORBIDDEN() / Errors.NOT_FOUND() etc.
+
+## FIRESTORE STRUCTURE
+/organizations/{orgId}/content/{contentId}/blocks[]
+/organizations/{orgId}/members/{userId}
+/organizations/{orgId}/notifications/{notifId}
+/users/{uid}
